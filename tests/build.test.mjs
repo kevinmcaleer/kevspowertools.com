@@ -18,7 +18,6 @@ test('apps.json lists the tools, with NoodlePlanner and FilmColab on their own s
   assert.equal(host('noodleplanner'), 'www.noodleplanner.com');
   assert.equal(host('filmcolab'), 'www.filmcolab.com');
   assert.equal(list.find((a) => a.id === 'wellyboot-bi').status, 'soon');
-  assert.equal(list.find((a) => a.id === 'tables').status, 'soon');
 });
 
 test('a tool on another site opens in a new tab', () => {
@@ -71,10 +70,10 @@ test('the built page has a card per app and serves apps.json unchanged', () => {
   assert.match(html, /href="https:\/\/puddle\.kevspowertools\.com\/"/);
   assert.match(html, /href="https:\/\/mermaid\.kevspowertools\.com\/"/);
   assert.match(html, /href="https:\/\/redworks\.kevspowertools\.com\/"/);
+  assert.match(html, /href="https:\/\/tables\.kevspowertools\.com\/"/);
   assert.match(html, /href="https:\/\/www\.noodleplanner\.com\/" target="_blank"/);
   assert.match(html, /href="https:\/\/www\.filmcolab\.com\/" target="_blank"/);
   assert.doesNotMatch(html, /href="https:\/\/wellyboot/);
-  assert.doesNotMatch(html, /href="https:\/\/tables/);
   assert.doesNotMatch(html, /<script/);
   assert.equal(readFileSync(join(out, 'apps.json'), 'utf8'), readFileSync(new URL('../site/apps.json', import.meta.url), 'utf8'));
 });
