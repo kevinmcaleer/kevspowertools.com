@@ -12,6 +12,8 @@ const GLYPHS = {
   'mermaid-factory':
     '<rect x="3" y="4" width="7" height="5" rx="1"/><rect x="14" y="4" width="7" height="5" rx="1"/><rect x="8.5" y="15" width="7" height="5" rx="1"/><path d="M6.5 9v2.5h11V9M12 11.5V15"/>',
   'wellyboot-bi': '<path d="M4 20V10M9.3 20V4M14.6 20v-7M20 20V7M3 20h18"/>',
+  redworks: '<circle cx="6" cy="12" r="3"/><path d="M9 12h3M16.5 7.5 21 12l-4.5 4.5L12 12Z"/>',
+  tables: '<rect x="4" y="5" width="16" height="14" rx="1"/><path d="M4 10h16M10 10v9"/>',
   noodleplanner: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4M8 14h3M8 17h6"/>',
   filmcolab: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10.5 5-3v9l-5-3"/>',
 };

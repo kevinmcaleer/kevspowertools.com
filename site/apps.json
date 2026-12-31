@@ -25,6 +25,22 @@
       "status": "soon"
     },
     {
+      "id": "redworks",
+      "name": "Redworks",
+      "url": "https://redworks.kevspowertools.com/",
+      "description": "Map how work gets done",
+      "summary": "Map a process with roles, systems and steps, from a high-level discovery map down to a detailed swimlane diagram.",
+      "status": "live"
+    },
+    {
+      "id": "tables",
+      "name": "Tables",
+      "url": "https://tables.kevspowertools.com/",
+      "description": "A simple database, viewed your way",
+      "summary": "Keep one set of records and see it as a table, cards, a list, a calendar, a Gantt chart or a mind-map.",
+      "status": "live"
+    },
+    {
       "id": "noodleplanner",
       "name": "NoodlePlanner",
       "url": "https://www.noodleplanner.com/",
