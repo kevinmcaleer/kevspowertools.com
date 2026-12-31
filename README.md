@@ -6,7 +6,7 @@ The landing page for Kev's Power Tools: one card per tool, linking to
 - [Mermaid Factory](https://mermaid.kevspowertools.com/), Mermaid diagrams with a live preview
 - Wellyboot BI, charts and dashboards from Puddle data (coming soon)
 - [Redworks](https://redworks.kevspowertools.com/), process maps with roles and systems
-- Tables, a simple database with many views (coming soon)
+- [Tables](https://tables.kevspowertools.com/), a simple database with many views
 
 It is a static page with no scripts, served by unprivileged nginx in a container, and published through a
 Cloudflare Tunnel like the tools themselves.
