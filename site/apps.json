@@ -22,7 +22,7 @@
       "url": "https://wellyboot.kevspowertools.com/",
       "description": "Charts and dashboards from Puddle data",
       "summary": "Drag fields from data curated in Puddle into charts, arrange them on a dashboard and share it with a link.",
-      "status": "soon"
+      "status": "live"
     },
     {
       "id": "redworks",
@@ -45,7 +45,7 @@
       "name": "NoodlePlanner",
       "url": "https://noodleplanner.com/",
       "description": "Plan it out, step by step",
-      "summary": "Plan it out, step by step, at noodleplanner.com.",
+      "summary": "Write your plan as plain text and see it as a Gantt chart, board, calendar or timeline.",
       "status": "live"
     },
     {
@@ -53,7 +53,7 @@
       "name": "FilmColab",
       "url": "https://www.filmcolab.net/",
       "description": "Make films together",
-      "summary": "Make films together, at filmcolab.net.",
+      "summary": "Take a video from script and storyboard through to the shoot, the edit and publishing.",
       "status": "live"
     }
   ]

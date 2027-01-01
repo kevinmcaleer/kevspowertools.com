@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { build, isExternal, renderCard, renderIndex, validateApps } from '../scripts/build.mjs';
@@ -17,7 +17,7 @@ test('apps.json lists the tools, with NoodlePlanner and FilmColab on their own s
   for (const id of ['puddle', 'mermaid-factory', 'wellyboot-bi', 'redworks', 'tables']) assert.match(host(id), /^[a-z-]+\.kevspowertools\.com$/);
   assert.equal(host('noodleplanner'), 'noodleplanner.com');
   assert.equal(host('filmcolab'), 'www.filmcolab.net');
-  assert.equal(list.find((a) => a.id === 'wellyboot-bi').status, 'soon');
+  assert.equal(list.find((a) => a.id === 'wellyboot-bi').status, 'live');
 });
 
 test('a tool on another site opens in a new tab', () => {
@@ -73,7 +73,11 @@ test('the built page has a card per app and serves apps.json unchanged', () => {
   assert.match(html, /href="https:\/\/tables\.kevspowertools\.com\/"/);
   assert.match(html, /href="https:\/\/noodleplanner\.com\/" target="_blank"/);
   assert.match(html, /href="https:\/\/www\.filmcolab\.net\/" target="_blank"/);
-  assert.doesNotMatch(html, /href="https:\/\/wellyboot/);
+  assert.match(html, /href="https:\/\/wellyboot\.kevspowertools\.com\/"/);
+  for (const { id } of apps.apps) {
+    assert.ok(html.includes(`src="/shots/${id}.webp"`), id);
+    assert.ok(existsSync(join(out, 'shots', `${id}.webp`)), id);
+  }
   assert.doesNotMatch(html, /<script/);
   assert.equal(readFileSync(join(out, 'apps.json'), 'utf8'), readFileSync(new URL('../site/apps.json', import.meta.url), 'utf8'));
 });
