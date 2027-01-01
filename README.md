@@ -4,7 +4,7 @@ The landing page for Kev's Power Tools: one card per tool, linking to
 
 - [Puddle](https://puddle.kevspowertools.com/), messy data to tidy in the browser
 - [Mermaid Factory](https://mermaid.kevspowertools.com/), Mermaid diagrams with a live preview
-- Wellyboot BI, charts and dashboards from Puddle data (coming soon)
+- [Wellyboot BI](https://wellyboot.kevspowertools.com/), charts and dashboards from Puddle data
 - [Redworks](https://redworks.kevspowertools.com/), process maps with roles and systems
 - [Tables](https://tables.kevspowertools.com/), a simple database with many views
 
@@ -29,8 +29,10 @@ Each entry has:
 | `summary` | A sentence or two, for the card |
 | `status` | `live` for a link card, `soon` for a "Coming soon" card with no link |
 
-To add a tool or open Wellyboot BI, edit `apps.json` (for Wellyboot, set `status` to `live` and check `url`), then
-merge to main; CI publishes a new image.
+Each tool also needs a screenshot at `site/shots/<id>.webp`, 960 by 600, or the build stops. The page is public, so
+take it with invented content, never real data.
+
+To add a tool, edit `apps.json` and add its screenshot, then merge to main; CI publishes a new image.
 
 ## Development
 

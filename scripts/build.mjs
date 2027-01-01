@@ -1,6 +1,6 @@
 // Builds the site into dist/: copies site/ and renders one card per app in site/apps.json into index.html.
 // apps.json is also served as is, for the app switcher in each tool.
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -45,13 +45,18 @@ export const isExternal = (url) => {
   return host !== HOME_DOMAIN && !host.endsWith(`.${HOME_DOMAIN}`);
 };
 
+// Each tool's picture is site/shots/<id>.webp, 960 by 600. The card's text already names the tool, so alt stays empty.
+export const shotPath = (app) => `shots/${app.id}.webp`;
+
 export function renderCard(app) {
+  const shot = `<img class="shot" src="/${escape(shotPath(app))}" width="960" height="600" alt="" loading="lazy">`;
   const glyph = `<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">${GLYPHS[app.id] ?? FALLBACK_GLYPH}</svg>`;
   const host = new URL(app.url).host;
   if (app.status === 'soon') {
     return [
       '      <li>',
       `        <div class="card soon" data-tool="${escape(app.id)}">`,
+      `          ${shot}`,
       `          ${glyph}`,
       `          <h2>${escape(app.name)} <span class="badge">Coming soon</span></h2>`,
       `          <p>${escape(app.summary)}</p>`,
@@ -65,6 +70,7 @@ export function renderCard(app) {
     isExternal(app.url)
       ? `        <a class="card external" href="${escape(app.url)}" target="_blank" rel="noopener noreferrer" data-tool="${escape(app.id)}">`
       : `        <a class="card" href="${escape(app.url)}" data-tool="${escape(app.id)}">`,
+    `          ${shot}`,
     `          ${glyph}`,
     `          <h2>${escape(app.name)}</h2>`,
     `          <p>${escape(app.summary)}</p>`,
@@ -81,6 +87,9 @@ export function renderIndex(template, apps) {
 
 export function build(out = join(root, 'dist')) {
   const apps = validateApps(JSON.parse(readFileSync(join(root, 'site/apps.json'), 'utf8')));
+  for (const app of apps) {
+    if (!existsSync(join(root, 'site', shotPath(app)))) throw new Error(`app ${app.id} needs a screenshot at site/${shotPath(app)}`);
+  }
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
   cpSync(join(root, 'site'), out, { recursive: true });

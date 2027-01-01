@@ -119,6 +119,16 @@ main { flex: 1; }
 a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); border-color: var(--brand); }
 a.card:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
 
+/* Runs to the card's edges, above its padding. */
+.shot {
+  display: block;
+  width: calc(100% + 2 * var(--space-6));
+  height: auto;
+  margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) var(--space-3);
+  border-bottom: 1px solid var(--line);
+  border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+}
+
 .glyph {
   width: 40px;
   height: 40px;
